@@ -138,8 +138,6 @@ void portduinoSetup(void)
         client = new EthClient(remoteHost.c_str());
     else if (hostname != nullptr)
         client = new EthClient(hostname);
-    else
-        client = new EthClient();
 
 #ifdef USE_FRAMEBUFFER
     constexpr bool framebuffer = true;
@@ -244,8 +242,6 @@ void setup()
 #ifdef ARCH_ESP32
 #ifdef USE_DUMMY_SERIAL
     client = new DummyClient();
-#else
-    client = new UARTClient();
 #endif
     screen = &DeviceScreen::create();
 #endif
