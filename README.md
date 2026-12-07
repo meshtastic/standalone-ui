@@ -33,13 +33,13 @@ This repository provides firmware source code for the following MUI devices and 
 
 <p style="text-align:center;">
 
-- RockBase NM-CYD-C5 TFT (esp32-c5) - serial
-- LilyGo T-HMI 2.8inch TFT (esp32-s3) - serial
-- ESP32-4848S040 4.0inch TFT (esp32-s3) - serial
-- Makerfabs 4.0inch MaTouch TFT (esp32-s3) - serial
-- WT32-SC01 Plus 3.5inch TFT (esp32-s3) - serial
+- RockBase NM-CYD-C5 TFT (esp32-c5) - serial, bluetooth, WiFi
+- LilyGo T-HMI 2.8inch TFT (esp32-s3) - serial, bluetooth, WiFi
+- ESP32-4848S040 4.0inch TFT (esp32-s3) - serial, bluetooth, WiFi
+- Makerfabs 4.0inch MaTouch TFT (esp32-s3) - serial, bluetooth, WiFi
+- WT32-SC01 Plus 3.5inch TFT (esp32-s3) - serial, bluetooth, WiFi
 - Native linux X11 local/remote application - ethernet TCP/IP or USB serial
-- Native Linux framebuffer application with keyboard and mouse input
+- Native Linux framebuffer application with keyboard and mouse input (auto detect)
 
 <img src="docs/T-HMI.jpg" alt="T-HMI" width="130" height="150"><img src="docs/ESP32-4848S040.jpg" alt="ESP32-4848S040" width="150" height="150"><img src="docs/WT32-SC01-Plus.jpg" alt="WT32-SC01 Plus" width="150" height="150"><img src="docs/native-mui.png" alt="Native MUI Client" width="190" height="150">
 
@@ -64,7 +64,7 @@ pio run -e t-hmi-mui -t upload
 pio run -e diy-replicator-mui -t upload
 pio run -e wt32-sc01-plus-mui -t upload
 
-# when connecting to another LoRa device its serial interface must be configured:
+# when connecting to another LoRa device via UART its serial interface must be configured:
 meshtastic --set serial.enabled true --set serial.baud 38400 --set serial.mode PROTO
 # please configure the right GPIO serial ports for rx/tx, e.g. for RAK4631
 meshtastic --set serial.rxd 8 --set serial.txd 6
@@ -79,7 +79,7 @@ cp etc/MUI.png $HOME/.icons
 cp .pio/build/native-mui/program $HOME/.local/bin/native-mui
 
 # run MUI native from CLI to connect to meshtasticd daemon
-.pio/build/native-mui/program
+.pio/build/native-mui/program -h localhost
 
 # run MUI native from CLI to connect to LoRa device via USB
 .pio/build/native-mui/program -p /dev/ttyACM0
@@ -110,11 +110,6 @@ Keyboard navigation mode applies to the Linux device selected with `--keyboard` 
 `MUI_KEYBOARD`. Cursor mode applies to framebuffer-discovered inputs and the device
 selected with `--pointer` or `MUI_POINTER`. X11's built-in window input is handled by
 the X11 driver.
-
-Automatic framebuffer cursors require mouse-button capability detection. With an
-older LVGL version that does not expose the evdev file descriptor, `auto` retains
-the legacy cursor behavior for relative pointer devices. Use `never` to suppress
-cursors on such versions, or `always` for buttonless relative pointing devices.
 
 For a keyboard-driven framebuffer display, select the input path for your keyboard:
 
