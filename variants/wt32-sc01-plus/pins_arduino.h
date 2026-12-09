@@ -17,9 +17,10 @@
 // #define digitalPinToInterrupt(p)    (((p)<48)?(p):-1)
 // #define digitalPinHasPWM(p)         (p < 46)
 
-static const uint8_t SPI_MOSI = 40;
-static const uint8_t SPI_SCK = 39;
-static const uint8_t SPI_MISO = 38;
+// The SD driver checks for these pin macros before starting HSPI.
+#define SPI_MOSI 40
+#define SPI_SCK 39
+#define SPI_MISO 38
 static const uint8_t SPI_CS = 41;
 static const uint8_t SDCARD_CS = SPI_CS;
 
