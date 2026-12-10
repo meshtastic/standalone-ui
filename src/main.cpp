@@ -138,8 +138,6 @@ void portduinoSetup(void)
         client = new EthClient(remoteHost.c_str());
     else if (hostname != nullptr)
         client = new EthClient(hostname);
-    else
-        client = new EthClient();
 
 #ifdef USE_FRAMEBUFFER
     constexpr bool framebuffer = true;
@@ -244,21 +242,11 @@ void setup()
 #ifdef ARCH_ESP32
 #ifdef USE_DUMMY_SERIAL
     client = new DummyClient();
-#else
-    client = new UARTClient();
 #endif
     screen = &DeviceScreen::create();
 #endif
 
     screen->init(client);
-
-#if defined(ARCH_ESP32) && defined(HAS_SDCARD) && defined(SDCARD_USE_SPI1) && defined(SPI_SCK) && defined(SPI_MISO) &&           \
-    defined(SPI_MOSI)
-    // The WT32-SC01 Plus declares SPI_SCK/MISO/MOSI as static const constants rather than
-    // macros, so device-ui's macro-guarded SDHandler.begin() never runs and SD.begin() falls
-    // back to unattached ESP32-S3 HSPI defaults. Attach the card pins here instead.
-    SPI_HSPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI);
-#endif
 
 #ifdef ARDUINO_ARCH_ESP32
     ILOG_DEBUG("Free heap : %8d bytes", ESP.getFreeHeap());
